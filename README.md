@@ -1,45 +1,20 @@
-# Catch The Fruits 🍈 🍇 App
+# Catch the Fruits
 
-CatchTheFruits, UIKit ile geliştirilmiş basit ve eğlenceli bir iOS refleks oyunudur. Ekranda rastgele beliren meyvelere dokunarak süre bitmeden en yüksek skora ulaşmanız hedeflenir.
+[![CI](https://github.com/halilozel1903/CatchTheFruitsApp/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/CatchTheFruitsApp/actions/workflows/ci.yml)
 
-## Güncel Teknoloji Durumu
+A small reaction game. A fruit jumps around the board twice a second, and you have 20 seconds to tap as many as you can. Written in SwiftUI.
 
-- **Dil:** Swift 6 (Swift toolchain 6.3.2 ile uyumlu)
-- **UI Teknolojisi:** UIKit + Storyboard
-- **Minimum iOS Sürümü:** iOS 15.0
-- **Proje Türü:** Xcode iOS App (single target)
+<!-- shots -->
 
-## Oyun Özeti
+## How it works
 
-- Oyun başladığında sayaç 20 saniyeden geri sayar.
-- Meyveler belirli aralıklarla rastgele konumda görünür.
-- Her doğru dokunuş skoru 1 artırır.
-- Oyun sonunda en yüksek skor `UserDefaults` ile cihazda saklanır.
+- [`Game.swift`](CatchTheFruits/Game.swift) has the rules without any UI code: the clock, the place of the fruit, the score and the high score.
+- A fruit counts once. After you catch it, the board stays empty until the next one comes.
+- The clock stops while the app is in the background.
+- [`GameView.swift`](CatchTheFruits/GameView.swift) draws the board. The high score is stored in `UserDefaults`.
 
-## Proje Yapısı
+There is an [Android version](https://github.com/halilozel1903/CatchTheFruits) too.
 
-- `CatchTheFruits/AppDelegate.swift`  
-  Uygulama başlangıç noktası.
-- `CatchTheFruits/ViewController.swift`  
-  Oyun döngüsü, süre yönetimi, skor ve high score mantığı.
-- `CatchTheFruits/Base.lproj/Main.storyboard`  
-  Oyun ekranı arayüz yerleşimi.
+## Build
 
-## Kurulum ve Çalıştırma
-
-1. Xcode 16.3+ (Swift 6.3.2 içeren sürüm) yükleyin.
-2. Projeyi açın:
-   - `CatchTheFruits.xcodeproj`
-3. Bir iOS Simulator veya fiziksel cihaz seçin.
-4. `Run` (⌘R) ile uygulamayı başlatın.
-
-## Yapılan Güncellemeler
-- Proje `SWIFT_VERSION` ayarı Swift 6 moduna (`6.0`) güncellendi.
-- Minimum iOS sürümü iOS 15.0 olarak güncellendi.
-- Oyun akışı modern Swift API'leriyle sadeleştirildi.
-- Timer yönetimi daha güvenli hale getirildi.
-- Rastgele meyve seçimi güncel yöntemle iyileştirildi.
-
-## Swift 6.3.2 ile Kullanılan Swift Özellikleri
-- **`@MainActor` kullanımı:** UI güncellemeleri ana aktör üzerinde güvenli şekilde çalışacak biçimde işaretlendi.
-- **Fonksiyonel koleksiyon işlemleri (`forEach`)**: Meyve gizleme akışı daha sade hale getirildi.
+Open `CatchTheFruits.xcodeproj` in Xcode 27 and run the app on iOS 17 or later. There are no dependencies.
