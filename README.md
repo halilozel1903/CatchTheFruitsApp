@@ -4,7 +4,9 @@
 
 A small reaction game. A fruit jumps around the board twice a second, and you have 20 seconds to tap as many as you can. Written in SwiftUI.
 
-<!-- shots -->
+| Game | Time's up |
+| :---: | :---: |
+| <img src="docs/screenshots/game.png" width="220" alt="Game"> | <img src="docs/screenshots/over.png" width="220" alt="Time's up"> |
 
 ## How it works
 
